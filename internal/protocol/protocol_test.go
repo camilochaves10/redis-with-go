@@ -28,10 +28,10 @@ func TestProtocolParsing(t *testing.T) {
 
 		//Test Cases for Bulk Strings
 		"Partial bulk String":        {buffer: []byte("$5\r\nHel"), expected: nil, expectedSize: 0},
-		"Full bulk String":           {buffer: []byte("$5\r\nHello\r\n"), expected: BulkString{"Hello"}, expectedSize: 11},
-		"Longer bulk String":         {buffer: []byte("$12\r\nHello, World\r\n"), expected: BulkString{"Hello, World"}, expectedSize: 19},
+		"Full bulk String":           {buffer: []byte("$5\r\nHello\r\n"), expected: BulkString{Ptr("Hello")}, expectedSize: 11},
+		"Longer bulk String":         {buffer: []byte("$12\r\nHello, World\r\n"), expected: BulkString{Ptr("Hello, World")}, expectedSize: 19},
 		"Bulk string with separator": {buffer: []byte("$12\r\nHello\r\nWorld\r\n"), expected: BulkString{Ptr("Hello\r\nWorld")}, expectedSize: 19},
-		"Empty bulk String":          {buffer: []byte("$0\r\n\r\n"), expected: BulkString{""}, expectedSize: 6},
+		"Empty bulk String":          {buffer: []byte("$0\r\n\r\n"), expected: BulkString{Ptr("")}, expectedSize: 6},
 		"Null":                       {buffer: []byte("$-1\r\n"), expected: BulkString{nil}, expectedSize: 5},
 
 		//Test Cases for Arrays
